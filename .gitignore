@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+06-project/arrangement/generated/
+06-project/b2w/B2W.json
+06-project/b2w/B2W-*
