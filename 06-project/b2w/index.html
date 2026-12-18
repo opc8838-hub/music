@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2W / SOUND IN MOTION</title><link data-stg-shared-fonts rel="stylesheet" href="src/shared-fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0d0f;color:#ddd;font:14px/1.45 "Microsoft YaHei",sans-serif}
+main{max-width:min(100vw,calc((100vh - 76px)*16/9));margin:auto}canvas{width:100%;display:block;background:#000;cursor:pointer}
+#transport,section,label{display:flex;align-items:center;gap:14px}#transport{padding:14px 0}#time{font:14px Consolas,monospace;white-space:nowrap}
+#seek{flex:1;min-width:60px}input{accent-color:#c8e3f3}button,textarea{color:#eaeaea;background:#202124;border:1px solid #42464b;border-radius:5px;padding:8px 14px;font:inherit}button{cursor:pointer}
+button:hover{border-color:#eef}section{padding:18px 0 32px;flex-wrap:wrap}label{gap:6px}textarea{width:80px}output{width:40px}#settings[hidden]{display:none}body.export main{max-width:100%}body.export #transport{display:none}
+@media(max-width:800px){main{max-width:100%}#transport,section{padding:10px;gap:7px;flex-wrap:wrap}button{padding:7px}#time{font-size:12px}}
+</style>
+<main><canvas width="1920" height="1080"></canvas>
+<div id="transport"><button id="play">播放</button><button id="replay">重播</button><input type="range" id="seek" min="0" max="30" step=".001" value="0" aria-label="进度"><span id="time"></span><button id="edit">调整画面</button><button id="save">保存静帧</button></div>
+<section id="settings" hidden><label>字标<textarea id="letters" rows="2" maxlength="20">B2
+W</textarea></label><label>流动幅度<input id="lightAmplitude" type="range" min=".05" max=".50" step=".01"><output></output></label><label>光带速度<input id="lightSpeed" type="range" min=".5" max="3" step=".1"><output></output></label><label>反光<input id="shine" type="range" min=".4" max="1.8" step=".05"><output></output></label><label>镭射写入<input id="writeDuration" type="range" min=".3" max="3" step=".1"><output></output></label><button id="store">保存设置</button><button id="load">读取设置</button><input id="file" type="file" accept=".json" hidden><button id="reset">恢复默认</button></section>
+<audio src="src/audio.wav" preload="auto"></audio></main>
+<script src="src/shared-font-library.js"></script><script src="src/metallic-text-render.js"></script><script src="src/signals.js"></script><script src="src/scene.js"></script>
+<script>
+const $=id=>document.getElementById(id), audio=document.querySelector('audio');
+const exporting=location.search.includes('render');
+if(exporting){canvas.width=3840;canvas.height=2160;document.body.className='export'}
+let cover=true;function show(){let t=audio.currentTime;draw(cover?16.894:t);$('seek').value=t;$('time').textContent=t.toFixed(2)+' / 30 s'}
+function run(){show();if(!audio.paused)requestAnimationFrame(run)}
+function toggle(){if(audio.paused)audio.play();else audio.pause()}
+$('play').onclick=canvas.onclick=toggle;
+$('replay').onclick=()=>{audio.currentTime=0;audio.play()};
+$('seek').oninput=e=>{cover=false;audio.currentTime=+e.target.value;show()};
+audio.onplay=()=>{cover=false;$('play').textContent='暂停';run()};audio.onpause=()=>{$('play').textContent='播放';show()};
+$('edit').onclick=()=>{$('settings').hidden=!$('settings').hidden};
+function refresh(){
+ $('letters').value=params.text;
+ for(let x of document.querySelectorAll('#settings input[type=range]')){
+   x.value=params[x.id];x.nextElementSibling.value=x.value;
+   x.oninput=()=>{params[x.id]=+x.value;x.nextElementSibling.value=x.value;show()};
+ }
+}
+$('letters').onchange=e=>{params.text=e.target.value||design.text;show()};
+$('reset').onclick=()=>{Object.assign(params,design);refresh();show()};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='B2W-'+(cover?16.894:audio.currentTime).toFixed(3)+'.png';a.click()};
+$('store').onclick=()=>{
+ const a=document.createElement('a');a.download='B2W.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(params,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+function applySettings(v){
+ if(!v || typeof v.text!=='string'||!v.text.trim())throw Error('invalid');
+ params.text=v.text.slice(0,20);
+ for(const x of document.querySelectorAll('#settings input[type=range]')){
+   if(Number.isFinite(v[x.id]))params[x.id]=Math.max(+x.min,Math.min(+x.max,v[x.id]));
+ }
+ refresh();show();
+}
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ try{applySettings(JSON.parse(await e.target.files[0].text()))}catch{alert('请选择保存的 B2W 设置文件。')}
+ e.target.value='';
+};
+refresh();
+window.ready=document.fonts.load('700 120px "STG CellMotion Square"').then(()=>{draw(16.894);$('time').textContent='0.00 / 30 s';});
+</script></html>
