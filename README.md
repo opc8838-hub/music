@@ -21,6 +21,7 @@
 | 04 | 彩色五轨可视化初版 | [60 秒视频](https://raw.githubusercontent.com/opc8838-hub/music/main/04-visuals/Standard-Visual.mp4) · [交互播放器](https://github.com/opc8838-hub/music/raw/refs/heads/main/04-visuals/Standard-Listen.html) |
 | 04 | 彩色五轨可视化加强版 | [60 秒视频](https://raw.githubusercontent.com/opc8838-hub/music/main/04-visuals/Louder-Visual.mp4) · [交互播放器](https://github.com/opc8838-hub/music/raw/refs/heads/main/04-visuals/Louder-Listen.html) |
 | 05 | B2W 金属版成片 | [20 秒黑白版](https://raw.githubusercontent.com/opc8838-hub/music/main/05-film/B2W-Switch-4K.mp4) · [30 秒闪电版](https://raw.githubusercontent.com/opc8838-hub/music/main/05-film/B2W-Arc-30s-4K.mp4) · [30 秒配乐](06-project/b2w/src/audio.wav) |
+| 05 | B2W MacBook 白墙版 · 竖屏 | [30 秒视频 · 2160 × 3492 · 30 帧/秒](https://raw.githubusercontent.com/opc8838-hub/music/main/05-film/B2W-Arc-30s-MacBook-2160-White.mp4) · [高清封面](05-film/B2W-Arc-30s-MacBook-2160-White-Cover.jpg) |
 | 06 | 自己改字、调光、导出 | [单文件编辑器](https://github.com/opc8838-hub/music/raw/refs/heads/main/06-project/B2W-Live.html) · [编曲脚本](06-project/arrangement/) · [动画源码](06-project/b2w/) |
 
 ## 先听懂五种声音
